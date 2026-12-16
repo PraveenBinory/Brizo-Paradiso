@@ -1,0 +1,281 @@
+
+/* ========================================
+   ROOM SHOWCASE SECTION
+======================================== */
+
+.room-showcase {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 80px 0 100px;
+}
+
+/* ========================================
+   CAROUSEL STAGE
+======================================== */
+
+.room-stage {
+  --active-width: clamp(320px, 30vw, 420px);
+  --side-width: clamp(240px, 23vw, 310px);
+  --outer-width: 230px;
+
+  --active-height: 560px;
+  --side-height: 405px;
+  --outer-height: 280px;
+
+  --card-gap: 20px;
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--active-height) + 40px);
+  margin-top: 60px;
+  overflow: hidden;
+}
+
+/* ========================================
+   COMMON CARD DESIGN
+======================================== */
+
+.showcase-card {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+
+  background: #ffffff;
+  border: 1px solid #ececec;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035);
+}
+
+/* ========================================
+   ACTIVE CENTER CARD
+======================================== */
+
+.showcase-card.active-center {
+  left: calc(50% - var(--active-width) / 2);
+
+  width: var(--active-width);
+  height: var(--active-height);
+
+  border-color: transparent;
+}
+
+/* ========================================
+   LEFT SIDE CARD
+======================================== */
+
+.showcase-card.side-left {
+  left: calc(
+    50% -
+    var(--active-width) / 2 -
+    var(--card-gap) -
+    var(--side-width)
+  );
+
+  width: var(--side-width);
+  height: var(--side-height);
+}
+
+/* ========================================
+   RIGHT SIDE CARD
+======================================== */
+
+.showcase-card.side-right {
+  left: calc(
+    50% +
+    var(--active-width) / 2 +
+    var(--card-gap)
+  );
+
+  width: var(--side-width);
+  height: var(--side-height);
+}
+
+/* ========================================
+   PARTIALLY VISIBLE OUTER CARDS
+======================================== */
+
+.showcase-card.outer-left {
+  left: calc(
+    50% -
+    var(--active-width) / 2 -
+    var(--side-width) -
+    var(--outer-width) -
+    var(--card-gap) * 2
+  );
+
+  width: var(--outer-width);
+  height: var(--outer-height);
+
+  border: none;
+}
+
+.showcase-card.outer-right {
+  left: calc(
+    50% +
+    var(--active-width) / 2 +
+    var(--side-width) +
+    var(--card-gap) * 2
+  );
+
+  width: var(--outer-width);
+  height: var(--outer-height);
+
+  border: none;
+}
+
+/* ========================================
+   INACTIVE CARD PHOTOGRAPH
+======================================== */
+
+.showcase-photo {
+  position: absolute;
+
+  top: 18px;
+  left: 18px;
+
+  width: 52%;
+  height: 52%;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   EXPANDED CARD PHOTOGRAPH
+======================================== */
+
+.showcase-card.is-active .showcase-photo,
+.showcase-card.is-outer .showcase-photo {
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   ROOM DETAILS
+======================================== */
+
+.showcase-details {
+  position: absolute;
+
+  left: 22px;
+  right: 22px;
+  bottom: 25px;
+
+  color: #171717;
+  z-index: 5;
+
+  transition: color 0.45s ease;
+}
+
+.showcase-card.is-active .showcase-details {
+  color: #ffffff;
+
+  left: 25px;
+  right: 25px;
+  bottom: 28px;
+}
+
+/* ========================================
+   ACTIVE IMAGE GRADIENT
+======================================== */
+
+.showcase-overlay {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.5) 22%,
+    transparent 62%
+  );
+
+  transition: opacity 0.65s ease;
+}
+
+.showcase-card.is-active .showcase-overlay {
+  opacity: 1;
+}
+
+/* ========================================
+   TOP RIGHT ARROW
+======================================== */
+
+.showcase-arrow {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1023px) {
+  .room-stage {
+    --active-width: 340px;
+    --side-width: 255px;
+    --outer-width: 180px;
+
+    --active-height: 490px;
+    --side-height: 370px;
+    --outer-height: 245px;
+
+    --card-gap: 16px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .room-showcase {
+    padding: 60px 0 70px;
+  }
+
+  .room-stage {
+    --active-width: 78vw;
+    --side-width: 65vw;
+    --outer-width: 150px;
+
+    --active-height: 440px;
+    --side-height: 340px;
+    --outer-height: 220px;
+
+    --card-gap: 14px;
+
+    margin-top: 35px;
+  }
+
+  .showcase-details {
+    left: 18px;
+    right: 18px;
+  }
+
+  .showcase-card.is-active .showcase-details {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-details,
+  .showcase-overlay {
+    transition: none;
+  }
+}
